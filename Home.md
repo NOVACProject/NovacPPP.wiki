@@ -1,0 +1,3 @@
+Welcome to the NovacPPP wiki!
+
+From November 2019, the NovacPPP includes a module for selecting in-plume and out of plume spectra. During normal flux processing, a number of spectra in the plume and added together into an in-plume spectrum. Likewise are a number of spectra are selected out of the plume region and added together into a reference spectrum. The in-plume spectrum, the reference spectrum as well as the dark spectrum from the scan are combined into one .pak file and saved in the generated _PlumeSpectra _directory in the output directory. 
