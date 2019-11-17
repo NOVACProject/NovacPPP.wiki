@@ -11,4 +11,12 @@ The selection process starts by inspecting the properties of the scan itself and
 * If the sky spectrum has an intensity above 88% of maximum intensity at any pixel, the the whole scan is rejected.
 * If the sky spectrum has maximum intensity, after dark correction, of less than 12% of the maximum intensity, then the whole scan is rejected.
 
-**Selecting spectra in the scan**
+**Selecting spectra in the plume**
+In plume spectra are selected as a range of spectra from the scan which fulfill the criteria below:
+* First of all are scan angles outside of the range [-75, +75] degrees rejected since these are often too low spectrum quality.
+* Secondly are the plume properties inspected and all spectra outside the range [plumeHalfLow, plumeHalfHigh] rejected. Here _plumeHalfLow_ and _plumeHalfHigh_ are calculated during the plume properties calculations done earlier. The _plumeHalfLow_ corresponds to the highest scan angle which is less than the plume center angle and where the SO2 column has dropped by 50% from the peak value. The _plumeHalfHigh_ likewise corresponds to the lowest scan angle which is higher than the plume center angle and where the SO2 column has dropped by 50% from the peak value.
+* The total number of spectra to be selected inside the plume is limited to 10. If the number of selected values are higher than this value then the spectrum to the left or to the right which has the lowest SO2 column value is rejected until the total number of spectra selected equals 10.
+
+**Selecting reference spectra**
+The reference spectra (out of plume spectra) are selected as the 10 spectra outside of the plume which fulfills the following criterion:
+* The spectrum intensity must nowhere exceed 88% of the full intensity range and must not fall below 12% of the full intensity range after dark correction.
